@@ -97,7 +97,7 @@ function updateConfigTransition(delta) {
 		if (frame >= CONFIG_TOTAL_FRAMES) {
 			t.phase = 'idle';
 			t.backdropFade = BACKDROP_FADE_FRAMES;
-			emitOSDSEvent('config:enter:complete');
+			emitOSDSEvent('config:enter:done');
 		}
 	}
 	else if (t.phase === 'leaving') {
@@ -110,7 +110,7 @@ function updateConfigTransition(delta) {
 			configGroup.visible = false;
 			backdrop.group.visible = false;
 			currentScreen = 'main';
-			emitOSDSEvent('config:leave:complete');
+			emitOSDSEvent('config:leave:done');
 		}
 	}
 }
@@ -678,7 +678,7 @@ function animate() {
 	updateOrbs(delta);
 	updateConfigTransition(delta);
 	updateConfigRods(delta);
-	if (entryProgress >= 1 && !sceneSettledEmitted) { sceneSettledEmitted = true; emitOSDSEvent('scene:settled'); }
+	if (entryProgress >= 1 && !sceneSettledEmitted) { sceneSettledEmitted = true; emitOSDSEvent('config:orbs:settled'); }
 	backdropFrame += delta * 60;
 	backdrop.update(backdropFrame, configTransition.backdropFade);
 	DRS.update(renderer);
