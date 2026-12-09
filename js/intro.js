@@ -1,3 +1,4 @@
+// Filename: intro.js
 import * as THREE from 'three';
 import { playBootAudio } from './audio.js';
 import { fetchTextures } from './locations.js';
@@ -15,7 +16,7 @@ const deg = THREE.MathUtils.degToRad;
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 const clock = new THREE.Clock();
 const textureloader = new THREE.TextureLoader();
-const bg = document.getElementById('bg');
+const bg = document.getElementById('osdsys-three');
 renderer.setSize(bg.clientWidth, bg.clientHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 //DRS.resize(renderer);

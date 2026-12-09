@@ -712,7 +712,7 @@ async function _runMenu() {
 	await audioReady;
 	const playback = await playLoginAudio();
 	menuStarted = true;
-	document.getElementById("bg").appendChild(renderer.domElement);
+	document.getElementById("osdsys-three").appendChild(renderer.domElement);
 	startTime = playback.performanceStartAt;
 	entryProgress = 0;
 	clock.start();
