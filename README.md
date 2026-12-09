@@ -14,7 +14,7 @@
 - `js/drs.js` is a Dynamic Resolution Scaler: every tenth of a second it checks the current FPS and if it's under a threshold, it reduces the rendering resolution. Worse viewing, sure, but it's better than having crap FPS values. Won't let it go below 640x480 tho. That's intentional;
 - `js/intro.js` is the module that creates and runs the intro scene;
 - `js/locations.js` is actually a pretty nifty idea: if you ever have to move your assets somewhere else, just specify that inside of here. It also handles validating and fetching the URLs;
-- `js/menu.js` is the module that creates and runs the menu scene (yk the one with the 7 flating cyan **balls**);
+- `js/menu.js` is the module that creates and runs the menu scene (yk the one with the 7 floating cyan **balls**);
 - `assets/` contains textures and audio files ('voices') used by the animation scripts;
 - `crap/` is, well, crap. you probably don't need it, just `rm -rf` it.
 
@@ -28,12 +28,12 @@ Their `<canvas>` elements by default get appended to `<body>`.
 
 Here's an example of how you'd invoke the intro:
 ```javascript
-import { runIntro } from 'osdsys-three/js/intro.js';
+import { runIntro } from './osdsys-three/js/intro.js';
 const intro = runIntro();
 ```
 And to invoke the menu:
 ```javascript
-import { runMenu } from 'osdsys-three/js/menu.js';
+import { runMenu } from './osdsys-three/js/menu.js';
 const menu = runMenu();
 ```
 ***NOTE***: runMenu() in particular returns an object containing a function 'setScreen'. You use that to switch the menu scene between the pitch black background and the "System Configuration" scene with purple background and 12 crystal rods.
