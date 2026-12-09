@@ -21,6 +21,7 @@ function emitOSDSEvent(name, detail = {}) {
 		&& DEBUG.osdsevent >= 1)
 		console.log(`emitOSDSevent: Fired event osdsys:${name} to window`);
 }
+const bg = document.getElementById("osdsys-three");
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -712,7 +713,7 @@ async function _runMenu() {
 	await audioReady;
 	const playback = await playLoginAudio();
 	menuStarted = true;
-	document.getElementById("osdsys-three").appendChild(renderer.domElement);
+	bg.appendChild(renderer.domElement);
 	startTime = playback.performanceStartAt;
 	entryProgress = 0;
 	clock.start();

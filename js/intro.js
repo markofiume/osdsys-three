@@ -659,7 +659,7 @@ resizeObserver.observe(bg);
 //startIntro();
 function cookieExists(name) { return document.cookie.split("; ").some(cookie => cookie.startsWith(name + "=")); }
 function _runIntro() {
-	document.getElementById("bg").appendChild(renderer.domElement);
+	bg.appendChild(renderer.domElement);
 	playBootAudio().then(() => {
 		clock.start();
 		animate();

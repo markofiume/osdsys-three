@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>osdsys-three demo</title>
+		<style>
+			html { background-color: black; }
+			body { margin: 0; }
+			#osdsys-three {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+			}
+		</style>
+		<script type="importmap">
+			{
+				"imports": {
+					"three": "/tjs/build/three.module.js",
+					"three/addons/": "/tjs/examples/jsm/"
+				}
+			}
+		</script>
+	</head>
+	<body>
+		<div id="osdsys-three"></div>
+		<script type="module">
+			import { runIntro } from './js/intro.js';
+			import { runMenu } from './js/menu.js';
+			const intro = runIntro();
+			let menu;
+			window.addEventListener('osdsys:intro:done', () => { menu = runMenu(); });
+		</script>
+	</body>
+</html>

@@ -21,10 +21,11 @@
 ## Installation
 Installing it is actually a pretty straightforward job: just clone the repo to wherever you like on your website's document root and import `intro.js` and `menu.js`.
 
+***NOTE:** The script expects a div of ID 'osdsys-three' to be somewhere in the DOM, and it requires it to have a non-zero client area. It will drop it's canvas elements inside of there.*
+**I havent fully tested my scripts against edge cases, so just follow my word okay? This is not a professional open source project**
+
 ## Usage
 These modules export 2 functions, respectively `runIntro()` and `runMenu()`. If their name doesn't make it obvious, you're supposed to call them to achieve an animation :3.
-
-Their `<canvas>` elements by default get appended to `<body>`.
 
 Here's an example of how you'd invoke the intro:
 ```javascript
