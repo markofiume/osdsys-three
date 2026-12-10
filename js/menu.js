@@ -679,7 +679,7 @@ function animate() {
 	updateOrbs(delta);
 	updateConfigTransition(delta);
 	updateConfigRods(delta);
-	if (entryProgress >= 1 && !sceneSettledEmitted) { sceneSettledEmitted = true; emitOSDSEvent('config:orbs:settled'); }
+	if (entryProgress >= 1 && !sceneSettledEmitted) { sceneSettledEmitted = true; emitOSDSEvent('main:settled'); }
 	backdropFrame += delta * 60;
 	backdrop.update(backdropFrame, configTransition.backdropFade);
 	DRS.update(renderer);
