@@ -723,6 +723,6 @@ async function _runMenu() {
 export function runMenu() {
 	if (document.readyState === "complete") _runMenu();
 	else window.addEventListener("load", _runMenu);
-	return { setScreen };
+	return { domElement: renderer.domElement, setScreen };
 }
 window.addEventListener('introdone', runMenu);

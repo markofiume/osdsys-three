@@ -39,7 +39,7 @@
 				window.addEventListener('osdsys:intro:done', () => {
 					menu = runMenu();
 					let state = 'main';
-					document.querySelector('#osdsys-three canvas').addEventListener('click', () => {
+					menu.domElement.addEventListener('click', () => {
 						if (state === 'main') {
 							menu.setScreen('config');
 							state = 'config';
