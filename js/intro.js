@@ -674,7 +674,7 @@ export function runIntro() {
 		if (document.readyState === "complete") _runIntro();
 		else window.addEventListener("load", _runIntro);
 	} else emitOSDSEvent('intro:done');
-	return { domElement: renderer.domElement; }
+	return { domElement: renderer.domElement }
 }
 //if (cookieExists('sessionfirstrun')) window.dispatchEvent(new Event('introdone')); else _runIntro();
 //_runIntro();
