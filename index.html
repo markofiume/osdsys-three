@@ -25,12 +25,19 @@
 	</head>
 	<body>
 		<div id="osdsys-three"></div>
+		<div id="prompt" style="position:absolute;inset:0;width:100%;height:100%;z-index:10;display:flex;justify-content:center;align-items:center;text-align:center">
+			<div>Click somewhere on the page to start the animation</div>
+		</div>
 		<script type="module">
 			import { runIntro } from './js/intro.js';
 			import { runMenu } from './js/menu.js';
-			const intro = runIntro();
-			let menu;
-			window.addEventListener('osdsys:intro:done', () => { menu = runMenu(); });
+			const prompt = document.getElementById('prompt');
+			prompt.addEventListener('click', () => {
+				prompt.remove();
+				const intro = runIntro();
+				let menu;
+				window.addEventListener('osdsys:intro:done', () => { menu = runMenu(); });
+			});
 		</script>
 	</body>
 </html>
