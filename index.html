@@ -37,6 +37,16 @@
 				const intro = runIntro();
 				let menu;
 				window.addEventListener('osdsys:intro:done', () => { menu = runMenu(); });
+				let state = 'main';
+				document.querySelector('#osdsys-three canvas').addEventListener('click', () => {
+					if (state === 'main') {
+						menu.setScreen('config');
+						state = 'config';
+					} else if (state === 'config') {
+						menu.setScreen('main');
+						state = 'main';
+					}
+				});
 			});
 		</script>
 	</body>
